@@ -1,0 +1,36 @@
+=== POKER SYSTEM CONFIG: SESSION PERFORMANCE LOG & BANKROLL AUDIT ===
+
+[BANKROLL MANAGEMENT RULES]
+- Current Active Bankroll: $13.30
+- Platform: Pure Poker Online
+- Baseline Stakes: $0.05 / $0.10 NL (100BB = $10.00)
+- CRITICAL BANKROLL WARNING: The current bankroll ($13.30) sits at 1.33 standard buy-ins for $0.05/$0.10 stakes. Risk profile is extremely critical. 
+- Stop-Loss Trigger: Tightened execution. If net losses in any single session hit $5.00, dynamic stop-loss rules mandate immediate session termination to preserve the remaining roll.
+
+---
+
+[HISTORICAL PERFORMANCE LOG]
+
+| Session # | Date       | Buy-In ($) | Cash Out ($) | Duration | Table Size | Net Profit ($) | ROI (%)   | Profit/Hr ($) | Cumulative ($) |
+| :---      | :---       | :---       | :---         | :---     | :---       | :---           | :---      | :---          | :---           |
+| 1         | 2025-06-22 | $10.00     | $17.00       | 45 mins  | 9-Max      | +$7.00         | +70.0%    | +$9.33        | $7.00          |
+| 2         | 2025-06-22 | $10.00     | $40.70       | 45 mins  | 9-Max      | +$30.70        | +307.0%   | +$40.93       | $37.70         |
+| 3         | 2025-06-22 | $10.00     | $12.50       | 45 mins  | 9-Max      | +$2.50         | +25.0%    | +$3.33        | $40.20         |
+| 4         | 2025-06-23 | $10.00     | $6.15        | 45 mins  | 9-Max      | -$3.85         | -38.5%    | -$5.13        | $36.35         |
+| 5         | 2025-06-23 | $10.00     | $12.10       | 45 mins  | 9-Max      | +$2.10         | +21.0%    | +$2.80        | $38.45         |
+| 6         | 2025-06-24 | $10.00     | $13.45       | 49 mins  | 9-Max      | +$3.45         | +34.5%    | +$4.22        | $41.90         |
+| 7         | 2025-06-24 | $10.00     | $19.35       | 49 mins  | 9-Max      | +$9.35         | +93.5%    | +$11.45       | $51.25         |
+| 8         | 2025-06-25 | $10.00     | $0.00        | 33 mins  | 9-Max      | -$10.00        | -100.0%   | -$18.18       | $41.25         |
+| 9         | 2025-06-25 | $10.00     | $28.35       | 44 mins  | 9-Max      | +$18.35        | +183.5%   | +$25.02       | $59.60         |
+| 10        | 2025-06-25 | $20.00     | $0.00        | 31 mins  | 9-Max      | -$20.00        | -100.0%   | -$38.71       | $39.60         |
+| 11        | 2026-06-26 | $10.00     | $0.00        | 20 mins  | 9-Max      | -$10.00        | -100.0%   | -$30.00       | $29.60         |
+| 12        | 2026-06-26 | $10.00     | $0.00        | 30 mins  | 9-Max      | -$10.00        | -100.0%   | -$20.00       | $19.60         |
+| 13        | 2026-06-26 | $7.76      | $11.46       | 30 mins  | 6-Max      | +$3.70         | +47.7%    | +$7.40        | $23.30         |
+| 14        | 2026-06-26 | $10.00     | $0.00        | 30 mins  | 6-Max      | -$10.00        | -100.0%   | -$20.00       | $13.30         |
+
+---
+
+[AGENT ANALYTICS & RECOVERY STRATEGY]
+1. LEAK ANALYSIS: Hero exhibits an aggressive swing pattern. High-profit sessions (Session 2: +$30.70, Session 9: +$18.35) are rapidly counter-balanced by catastrophic down-sessions (Sessions 10, 11, 12, 14 resulting in -$10.00 and -$20.00 purges).
+2. GAME STATE CORRECTION: Sessions 13 and 14 show a migration to 6-Max (short-handed tables). Short-handed spaces feature highly escalated variance. Given the critical bankroll volume ($13.30), the agent must recommend an ultra-conservative, tight-aggressive (TAG) baseline style to prevent total variance liquidation.
+3. PRE-FLOP DISCIPLINE: With limited room for error, the agent must reject high-variance speculative plays (light bluffs/wide steals) until the bankroll scales back past $30.00.

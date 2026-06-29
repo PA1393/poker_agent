@@ -1,0 +1,24 @@
+=== DOC 11: 9-MAX POSITION & RANGE ADJUSTMENTS ===
+
+1. THE POSITION SHIFT (6-MAX VS. 9-MAX)
+- 9-max tables add three extra early positions before the 6-max starting point: Under the Gun (UTG), UTG+1, and UTG+2.
+- More players left to act increases the mathematical certainty that someone holds a premium hand behind you.
+- Playing standard 6-max opening ranges from these early seats is a severe leak that leads to multi-way traps.
+
+2. STRICT 9-MAX RAISE-FIRST-IN (RFI) RANGES
+- UTG (Under the Gun):
+  * Open Range: AQs+, AQo+, 77+ (Top ~7% of hands).
+  * Mandatory Folds: AJo, ATs, KQs, KJs, pocket pairs 22-66, all suited connectors.
+- UTG+1:
+  * Open Range: AJs+, AJo+, KQs, 66+ (Top ~9% of hands).
+  * Mandatory Folds: ATs, ATo, KJs, QJs, pocket pairs 22-55.
+- UTG+2 (MP1):
+  * Open Range: ATs+, AJo+, KQs, KJs, 55+ (Top ~11% of hands).
+  * Mandatory Folds: KTs, QJs, JTs, T9s, pocket pairs 22-44.
+- Lojack (MP2 / 6-Max UTG equivalent):
+  * You can now safely transition into the standard 6-max UTG starting ranges.
+
+3. TACTICAL REALITIES OF FULL RING TABLES
+- Respect Early Position Raises: When an opponent opens from UTG, UTG+1, or UTG+2, respect their strength. Fold AQo, AJs, and KQo unless you are in late position with a pocket pair looking to cheap-mine a set.
+- Multi-Way Pots Prevalent: Calling stations dominate microstakes full ring games. Bluffs are highly ineffective.
+- Pure Value-Bet Strategy: Scale up your value bet sizing when you hit strong hands, and completely eliminate speculative air-bluffs or light semi-bluffs into 3+ opponents.

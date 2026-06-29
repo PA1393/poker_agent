@@ -1,0 +1,27 @@
+=== DOC 10: SPR & STACK COMMITMENT STRATEGY ===
+
+1. SPR DEFINITION & CALCULATION
+- Stack-to-Pot Ratio (SPR) = Effective Stack / Flop Pot Size.
+- Effective Stack is the smallest stack size among active players at the start of the flop.
+- SPR is calculated ONLY ON THE FLOP to determine your commitment level for the rest of the hand.
+
+2. SPR COMMITMENT THRESHOLD MATRIX
+- SPR < 1 (Ultra-Low / Fully Committed):
+  * Minimum Hand: Any Top Pair, or a Strong 8+ Out Draw.
+  * Guideline: You are completely pot-committed. Checking or folding is a mathematical error. Get all the money in via shoving or calling.
+- SPR 1 to 4 (Low / Aggressive Commitment):
+  * Minimum Hand: Top Pair, Good Kicker (TPGK) or better.
+  * Guideline: Target getting stacks inside the pot over two streets (Flop + Turn). Build the pot quickly.
+- SPR 4 to 13 (Medium / Cautious Zone):
+  * Minimum Hand: Two Pair or better to play for stacks.
+  * Guideline: High danger zone for one-pair hands. Do not stack off with just Top Pair. Control the pot size; play for small or medium pots.
+- SPR > 13 (High / Deep Stacked):
+  * Minimum Hand: Sets, Flushes, Straights.
+  * Guideline: One-pair and two-pair hands are strictly bluff-catchers or pot-control hands. Never stack off deep without a monster.
+
+3. GEOMETRIC BET SIZING
+- Plan your bets on the flop and turn so the river all-in is a natural size (e.g., 50% to 80% of the pot).
+- Never make a flop or turn bet that consumes more than 40% of your remaining stack unless you are fully committed to calling an all-in on that exact street.
+
+4. REAL-WORLD PATTERN EXAMPLES
+- Example: Effective stack $6.00, flop pot $1.50. SPR = 4.0. Agent is in the cautious zone. Top pair only warrants small bets. Do not stack off.

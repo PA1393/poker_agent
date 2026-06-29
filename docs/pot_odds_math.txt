@@ -1,0 +1,53 @@
+=== POKER SYSTEM CONFIG: MATHEMATICAL & EQUITY FRAMEWORK ===
+
+[DECISION METRIC: POT ODDS & REQUIRED EQUITY]
+- Core Formula: Required_Equity = Call_Amount / (Call_Amount + Current_Pot + Bet_Amount)
+- Alternative Formula: Required_Equity = Call_Amount / Total_Pot_After_Call
+- Logic: If Expected_Hand_Equity > Required_Equity -> Action = CALL or RAISE (Profitable). If Less -> Action = FOLD.
+
+[EQUITY ESTIMATION: RULE OF 2 AND 4]
+- Turn Or River Only (1 Card to come): Expected_Equity = Outs * 2
+- Flop To River (2 Cards to come): Expected_Equity = Outs * 4
+- Note: Rule of 4 slightly underestimates strong draws and heavily underestimates sets. Use the Exact Draw Table below for precision.
+
+[EXACT DRAW MATRIX: FLOP TO RIVER PROBABILITIES]
+* Flush Draw (9 Outs):
+  - Turn Only: 19.1% equity
+  - River Only: 19.6% equity
+  - Flop to River (Both): 35.0% equity
+* Open-Ended Straight Draw / OESD (8 Outs):
+  - Turn Only: 17.0% equity
+  - River Only: 17.4% equity
+  - Flop to River (Both): 31.5% equity
+* Gutshot Straight Draw (4 Outs):
+  - Turn Only: 8.5% equity
+  - River Only: 8.7% equity
+  - Flop to River (Both): 16.5% equity
+* Overcards - Two active cards higher than board (6 Outs):
+  - Turn Only: 12.8% equity
+  - River Only: 13.0% equity
+  - Flop to River (Both): 24.1% equity
+* Pocket Pair to a Set (2 Outs pre-flop to flop):
+  - Hit Rate on Flop: 11.8%
+* Set to Full House or Quads (7 Outs on Flop, grows to 10 Outs on Turn):
+  - Turn Only: 14.9% equity
+  - River Only: 21.7% equity
+  - Flop to River (Both): 31.6% equity (DO NOT USE RULE OF 4 HERE)
+
+[GAME THEORY: MINIMUM DEFENSE FREQUENCY (MDF)]
+- Core Formula: MDF = Pot_Size / (Pot_Size + Bet_Size)
+- Logic: The minimum percentage of your total range you must call or raise with to prevent an opponent from profitably bluffing with 100% of their garbage air hands.
+- Quick Reference Table:
+  - Vs 25% Pot Bet -> Defend 80% of range
+  - Vs 50% Pot Bet -> Defend 67% of range
+  - Vs 75% Pot Bet -> Defend 57% of range
+  - Vs 100% Pot Bet (Pot Size) -> Defend 50% of range
+  - Vs 200% Pot Bet (2x Overbet) -> Defend 33% of range
+
+[GAME THEORY: BREAK-EVEN BLUFF FREQUENCY (ALPHA)]
+- Core Formula: Break_Even_Bluff_% = Bet_Size / (Bet_Size + Pot_Size)
+- Logic: How often an opponent's bluff needs to succeed to make a zero-equity hand instantly profitable. Use this to catch over-bluffing maniacs.
+
+[STRATEGY ADAPTATION: IMPLIED ODDS FOR MICRO STAKES]
+- Rule: Against loose-passive calling stations and hyper-aggressive maniacs, augment pure pot odds with implied odds. 
+- Definition: If calling a draw is slightly mathematically unprofitable based on current pot odds, a CALL is permitted IF the opponent is highly likely to pay off a massive bet on the next street when the draw hits.

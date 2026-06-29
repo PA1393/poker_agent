@@ -1,0 +1,28 @@
+=== POKER SYSTEM CONFIG: ANNOTATED CASE STUDIES & ANTI-PATTERNS ===
+
+[CASE STUDY: 001 - OVERVALUING TRAILING HANDS ON RIVERED PAIRED BOARDS]
+- Context: 6-Max Cash, 100BB Effective. Hero is Pre-Flop Raiser.
+- Hole Cards: A[h] K[s]
+- Board Texture: A[c] 2[d] 2[s] 5[h] Q[c]
+- Action: Hero bets Flop (33% pot), Villain calls. Turn checks through. River: Villain fires a 1.5x Overbet.
+- Hero Faulty Execution: Hero calls river, assuming "Top Pair, Top Kicker" must be good. Villain shows A[d] Q[s] for a superior rivered Two Pair (Aces and Queens).
+- Strategic Error: On a paired board, the value of one-pair holdings is drastically compressed. When Villain fires a massive overbet on the river, their range is heavily polarized to absolute monsters (Trips with a 2, Full Houses, or superior Two Pair like A-Q) or total air bluffs. Hero's A-K is a pure bluff-catcher here.
+- Agent Directive: Fold. Do not call massive river bets with single-pair or weak two-pair hands on coordinated paired boards unless Villain has a proven 80%+ bluff frequency.
+
+[CASE STUDY: 002 - MISUNDERSTANDING IMMEDIATE POT ODDS VS IMPLIED ODDS]
+- Context: 6-Max Cash, 100BB Effective. Hero in Big Blind.
+- Hole Cards: 7[s] 8[s] (Open-Ended Straight Draw)
+- Board Texture: 9[h] 6[c] 2[d] (Flop)
+- Current Pot: $8.00. Villain bets $4.00. Total Pot if Hero calls = $16.00.
+- Hero Faulty Execution: Hero calculates Turn-only equity (~17.4%) against Required Pot Odds (4 / 16 = 25%). Seeing that 17.4% < 25%, Hero folds the draw on the flop.
+- Strategic Error: Hero used pure immediate pot odds while ignoring Implied Odds. Because Villain is an aggressive player who over-values top pairs, Hero stands to win Villain's entire remaining stack on the turn or river if the straight hits. 
+- Mathematical Correction: While immediate pot odds don't justify the call for one card, the *implied odds* more than make up the 7.6% equity gap.
+- Agent Directive: Do not fold premium 8-out or 9-out draws on the flop to a standard 50% pot bet. Factor in implied odds: if Villain will pay off future bets when you hit, a CALL is the mandatory profitable long-term play.
+
+[CASE STUDY: 003 - PASSIVE SLOWPLAYING OUT OF POSITION ON WET BOARDS]
+- Context: 6-Max Cash, 100BB Effective. Hero in Small Blind.
+- Hole Cards: 8[h] 8[c] (Flopped a Set of Eights)
+- Board Texture: J[c] 8[s] 7[c] (Flop - Heavy straight and flush draws active)
+- Action: Hero check-calls Flop. Hero check-calls Turn (vulnerable blank). River brings 3[c] (completing the flush draw). Villain bets large, Hero calls and loses to a turned flush.
+- Strategic Error: Hero played a monster hand passively out of position ("slowplaying") on a highly coordinated dynamic board. This allowed Villain to realize their equity and draw to a flush or straight for an incredibly cheap price.
+- Agent Directive: NEVER slowplay premium hands (Sets, Two-Pairs) on wet, connected boards. Out of position, you must execute a Check-Raise on the flop to build the pot immediately, deny equity to draws, and charge opponents the maximum price to see the next card.

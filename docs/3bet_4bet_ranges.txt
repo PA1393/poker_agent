@@ -1,0 +1,33 @@
+=== DOC 9: 3-BET & 4-BET STRATEGY & RANGES ===
+MICROSTAKES OVERRIDE: Reduce bluff 3-bet frequency to near-zero. These players call 3-bets with weak aces and suited trash. Only 3-bet hands you are comfortable stacking off with.
+
+1. PRE-FLOP SIZING PRINCIPLES
+- In Position (IP) 3-Bet: 3x the original raise size (e.g., Open to $0.30 -> 3-bet to $0.90).
+- Out of Position (OOP) 3-Bet: 4x the original raise size (e.g., Open to $0.30 -> 3-bet to $1.20).
+- Facing Limpers: Add 1x the open size for every limper in the pot.
+- 4-Bet Sizing (IP): 2.2x to 2.5x the 3-bet size.
+- 4-Bet Sizing (OOP): 2.5x to 2.8x the 3-bet size.
+
+2. POSITIONAL 3-BET RANGES
+A. Late Position (BTN/CO) vs. Early Position Open (UTG/MP):
+   - 3-Bet for Value (Stack Off): QQ+, AKs, AKo
+   - 3-Bet Bluffs (Fold to 4-Bet): A5s-A2s, KJs, QJs (NOTE: Subject to Microstakes Override above)
+   - Flat Call Range: JJ-22, AQs, AQo, KQs, JTs, T9s
+
+B. Late Position (BTN/CO) vs. Late Position Open (CO/HJ):
+   - 3-Bet for Value (Stack Off): TT+, AQs+, AQo+, KQs
+   - 3-Bet Bluffs (Fold to 4-Bet): A5s-A2s, K9s, Q9s, T8s (NOTE: Subject to Microstakes Override above)
+   - Flat Call Range: 99-22, AJo, KQo, QJs, JTs
+
+C. Blinds (SB/BB) vs. Any Position Open:
+   - 3-Bet for Value (Stack Off): JJ+, AKs, AKo (Strict Value Only)
+   - 3-Bet Bluffs: A5s, KTs (Use very rarely at microstakes)
+   - Flat Call Range: Tighten heavily. Only flat pocket pairs (22-TT) and AQs. Fold weak offsuit cards.
+
+3. STRATEGY WHEN FACING A 4-BET
+Microstakes 4-bets are almost always heavily weighted toward AA, KK, and occasionally QQ/AK. Do not assume bluffs.
+- FOLD: Instantly fold all bluff 3-bets, AQo, AQs, JJ, TT, and all lower pairs.
+- CALL: Only call if you have a deep stack, an excellent price, and a pocket pair strictly to set-mine. Otherwise, fold.
+- 5-BET SHORE (ALL-IN): 
+  * AA and KK are mandatory shoves.
+  * QQ and AK are highly table-dependent: Shove ONLY against hyper-aggressive maniacs. Fold vs. tight/unknown players.

@@ -1,0 +1,38 @@
+=== POKER SYSTEM CONFIG: POST-FLOP BOARD TEXTURE & BET SIZING ENGINE ===
+
+[TEXTURE: DRY / STATIC BOARDS]
+- Examples: K-7-2 rainbow, A-8-3 offsuit, Q-9-4 rainbow.
+- Characteristics: Low connectivity, zero flush draws, few straight draws. Pre-flop raiser holds huge range advantage.
+- Agent Execution Directives:
+  * C-Bet Frequency: HIGH (70% - 85% of the time).
+  * Bet Sizing: SMALL (25% to 33% of the total pot).
+  * Strategy: Attack with your entire range (value and air). Opponents cannot defend profitably without a pair. Do not slowplay monster hands; build the pot early.
+
+[TEXTURE: WET / DYNAMIC BOARDS]
+- Examples: 9-8-7 two-tone, J-T-9 with flush draw, Q-J-T rainbow.
+- Characteristics: Heavy straight/flush coordination. Caller's range heavily connects with two-pair, straights, and massive combo draws.
+- Agent Execution Directives:
+  * C-Bet Frequency: LOW (35% - 45% of the time).
+  * Bet Sizing: LARGE (66% to 80% of the total pot).
+  * Strategy: Polarize your range. Check-call or check-fold your weak/medium pairs to protect your checking range. Bet only your premium made hands (Two-pair, Sets, Straights) or premium draws (Flush Draw + Overcards). Charge draws maximum price.
+
+[TEXTURE: PAIRED BOARDS]
+- Examples: A-A-7, K-K-3, 9-9-2.
+- Characteristics: The board "blocks" the deck, making it incredibly difficult for either player to have hit a piece. Pre-flop raiser retains the high-card advantage.
+- Agent Execution Directives:
+  * C-Bet Frequency: MEDIUM-HIGH (60% - 75% of the time).
+  * Bet Sizing: VERY SMALL (25% pot).
+  * Strategy: High bluff frequency. Opponents will fold almost all non-paired garbage. 
+  * Counterfeit Warning: If holding a pocket pair lower than the board pair (e.g., holding 5-5 on a J-J-8 board), be ready to fold if the turn brings heavy action, as your two-pair is easily counterfeited.
+
+[TEXTURE: MONOTONE BOARDS]
+- Examples: A-7-2 all Hearts, K-J-5 all Spades.
+- Characteristics: Made flushes are instantly possible. Any player with a single card of that suit holds massive equity.
+- Agent Execution Directives:
+  * C-Bet Frequency: LOW (25% - 35% of the time).
+  * Bet Sizing: SMALL (25% to 33% of the total pot).
+  * Strategy: High check frequency. Bet your made flushes, sets, and **Naked Nut Flush Blockers** (e.g., holding the Ace of the board suit without the actual flush). Fold vulnerable one-pair hands instantly if raised.
+
+[RANGE ADVANTAGE HEURISTICS]
+- Rule 1: HIGH CARD BOARDS (Ace or King high) favor the Pre-Flop Raiser (PFR). Increase aggression.
+- Rule 2: LOW CONNECTED BOARDS (6-5-4, 7-6-5) favor the Pre-Flop Caller (PFC). Decrease c-betting; play defensively.

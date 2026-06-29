@@ -1,0 +1,30 @@
+=== POKER SYSTEM CONFIG: EXPLOITATIVE MICROSTAKES LEAKS & SIZING TELLS ===
+
+[LEAK 001: THE "HOPEFUL" LIMP-CALL]
+- Behavior: A player just calls the big blind pre-flop ("limps"), and then calls when you or someone else raises. 
+- The Reality: They are playing completely random cards (like King-9 offsuit, Jack-7, or weak suited cards) just hoping to hit a magical flop.
+- Agent Counter-Strategy: 
+  * Never let them see it for cheap. When you have a real hand, raise large pre-flop to make them pay a premium to play their garbage.
+  * If they limp-call and the flop comes with an Ace or King, fire a standard continuation bet. They will fold their weak cards immediately.
+
+[LEAK 002: RECREATIONAL SIZING TELLS]
+- Rule: Most casual players naturally tie their bet sizes to the actual strength of their hand.
+- Sizing Tell A: The "Min-Bet" or "Blocker Bet" (Betting tiny, like 1 Big Blind or 10-20% of the pot).
+  * Meaning: Usually signals a weak pair or a drawing hand. They are scared of you betting big, so they put out a tiny bet hoping you will just call.
+  * Action: Raise them out of the pot. Punish the weak sizing.
+- Sizing Tell B: The "Massive River Over-Bet" or "Shove".
+  * Meaning: At low stakes, massive river shoves are almost NEVER a pure bluff. They have a monster hand (a flush, a straight, or a set) and are desperately trying to get paid.
+  * Action: Unless you have an absolute powerhouse hand, lean heavily toward a FOLD. Do not call off your stack trying to "catch a bluff."
+
+[LEAK 003: THE PASSIVE CHASER]
+- Behavior: An opponent who calls your bets on the flop and turn, but never raises.
+- The Reality: They are on a flush or straight draw and are passively calling to see if they hit it.
+- Agent Counter-Strategy:
+  * Charge them a heavy price on the turn. Since they won't raise you, bet 65-75% of the pot to completely ruin their mathematical pot odds.
+  * If the obvious draw misses on the river and they check to you, fire a value bet with any decent made pair. If the draw hits (e.g., three hearts on the board) and they suddenly bet big, fold.
+
+[LEAK 004: PLAYING A BLOATED POT FROM THE BLINDS]
+- Behavior: Players who call raises out of the Small Blind or Big Blind with weak aces or unsuited face cards (like King-Jack offsuit).
+- The Reality: They are trapped playing a giant pot completely out of position for the rest of the hand.
+- Agent Counter-Strategy:
+  * If you raised in late position and the Big Blind calls, you have a massive advantage. If they check to you on the flop, apply pressure with a continuation bet. They will miss the flop 66% of the time and be forced to surrender.

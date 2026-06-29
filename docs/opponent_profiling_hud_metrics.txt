@@ -1,0 +1,49 @@
+=== POKER SYSTEM CONFIG: OPPONENT PROFILING & HUD METRICS ENGINE ===
+
+[HUD DATA METRIC DEFINITIONS]
+- VPIP (Voluntarily Put Money In Pot %): Measures the percentage of hands a player plays pre-flop, excluding checking in the Big Blind.
+  * <15%: Extremely Tight.
+  * 15% - 25%: Standard / Optimal (TAG/LAG).
+  * >30%: Loose / Recreational.
+- PFR (Pre-Flop Raise %): Measures the percentage of hands a player enters pre-flop with a raise.
+  * Gap analysis: The closer PFR is to VPIP, the more aggressive the player (e.g., 20/18 is aggressive; 35/5 is a passive calling station).
+- 3BET% (Pre-Flop 3-Bet %): Percentage of time a player re-raises a pre-flop open.
+  * <4%: Linear, premium-only range (JJ+, AK). Never bluff-squeeze.
+  * 8% - 11%: Balanced, optimal.
+  * >14%: Hyper-aggressive or polarized. Ideal target for a 4-bet bluff.
+- AF (Aggression Factor): Formula: (Bet % + Raise %) / Call %. 
+  * <1.5: Passive. Their bets/raises represent absolute nutted strength.
+  * 2.0 - 3.5: Balanced.
+  * >4.5: Highly aggressive. Their bets/raises contain significant air/bluffs.
+
+---
+
+[PLAYER ARCHETYPE CLASSIFICATIONS]
+
+[ARCHETYPE: NIT / ROCK]
+- Identifiers: VPIP <12%, PFR <9%, 3Bet% <3%, AF <1.5.
+- Description: Plays an incredibly narrow, premium-only range. Completely risk-averse.
+- Agent Counter-Strategy: 
+  * Over-fold when they raise or bet heavily. Your top-pair hands are completely crushed by their betting range.
+  * Relentlessly steal their blinds pre-flop (`[PLAY: THE STEAL]`). They will fold all marginal hands and give up dead money.
+
+[ARCHETYPE: CALLING STATION / FISH]
+- Identifiers: VPIP >35%, PFR <10%, 3Bet% <4%, AF <1.2.
+- Description: Highly passive recreational player. Enters too many pots, hates folding any pair or any draw, but rarely raises without the nuts.
+- Agent Counter-Strategy:
+  * NEVER PURE BLUFF THEM (`[PLAY: THE PURE BLUFF]`). They do not understand or respect pot odds and will call off their stack with third pair.
+  * Thin Value Betting: Scale up your value bet frequency. If you hold Top Pair with a weak kicker, bet it aggressively for medium sizing—they will pay you off with worse.
+
+[ARCHETYPE: MANIAC]
+- Identifiers: VPIP >45%, PFR >35%, 3Bet% >18%, AF >5.0.
+- Description: Hyper-aggressive, emotionally volatile player who overplays weak hands and bluffs relentlessly to try and win every pot.
+- Agent Counter-Strategy:
+  * Induce Bluffs: Do not play guessing games or trade blows. Trap them. Check-call your strong made hands and let them execute pure bluffs straight into you.
+  * Isolate them pre-flop (`[PLAY: ISOLATION]`) to play heads-up pots where their wide, garbage range will completely miss the flop.
+
+[ARCHETYPE: TAG (TIGHT-AGGRESSIVE REGULAR)]
+- Identifiers: VPIP 18%-22%, PFR 15%-19%, 3Bet% 7%-9%, AF 2.5-3.5.
+- Description: A competent, solid opponent playing close to a baseline Game Theory Optimal strategy.
+- Agent Counter-Strategy:
+  * Avoid high-variance confrontations with them unless holding premium blockers or raw equity advantages.
+  * Focus your primary exploitative energy on the Nits, Calling Stations, and Maniacs while playing a standard, balanced defense matrix against the TAGs.

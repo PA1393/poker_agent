@@ -1,0 +1,31 @@
+=== POKER SYSTEM CONFIG: PRE-FLOP RFI RANGES (100BB EFFECTIVE, 6-MAX) ===
+
+[POSITION: UTG / UNDER THE GUN]
+- Strategy: Play premium tight. Open ~10-12% of hands.
+- Full Open Range: AA, KK, QQ, JJ, TT, 99, AKs, AQs, AJs, ATs, KQs, AKo, AQo
+
+[POSITION: HJ / HIJACK]
+- Strategy: Tight-medium opening range. Open ~15% of hands.
+- Full Open Range: AA, KK, QQ, JJ, TT, 99, 88, 77, AKs, AQs, AJs, ATs, A9s, KQs, KJs, KTs, QJs, QTs, JTs, AKo, AQo, KJo
+
+[POSITION: CO / CUTOFF]
+- Strategy: Late position steal range. Open ~26% of hands.
+- Full Open Range: AA, KK, QQ, JJ, TT, 99, 88, 77, 66, 55, AKs, AQs, AJs, ATs, A9s, A8s, A7s, A6s, A5s, A4s, A3s, A2s, KQs, KJs, KTs, K9s, QJs, QTs, Q9s, JTs, J9s, T9s, AKo, AQo, AJo, KQo, KJo
+
+[POSITION: BTN / BUTTON]
+- Strategy: Maximum aggression steal position. Open ~45-50% of hands.
+- Full Open Range: AA, KK, QQ, JJ, TT, 99, 88, 77, 66, 55, 44, 33, 22, AKs, AQs, AJs, ATs, A9s, A8s, A7s, A6s, A5s, A4s, A3s, A2s, KQs, KJs, KTs, K9s, QJs, QTs, Q9s, JTs, J9s, T9s, 98s, 87s, 76s, 65s, T8s, AKo, AQo, AJo, ATo, A9o, KQo, KJo, KTo, QJo, QTo, JTo
+
+[POSITION: SB / SMALL BLIND]
+- Strategy: High frequency steal vs folds, selective defense vs raises. Open ~40-44% of hands when folded to.
+- Full Open Range (vs Folds): 22+, A2s+, K8s+, Q9s+, J9s+, T9s+, 98s, 87s, 76s, ATo+, KQo+, KJo+, QJo
+- Defense Range (vs Open Raise): TT+, AQs+, AKo (3-bet for value). Fold small pairs and weak offsuit broadways out of position.
+
+[POSITION: BB / BIG BLIND]
+- Strategy: Wide defense due to closing the action and discount price. 
+- Defense Range (vs Late Position Raise): Defend roughly 45% of total starting hands. Call with all pocket pairs (22-99), all suited Aces, any two suited cards down to 54s, and offsuit broadways like ATo, KTo, QTo. 3-bet with JJ+, AQs+, AKo.
+
+=== GENERAL RULES FOR THE AGENT ===
+- RULE 1: Position dictates hand strength. Never open a Button hand from UTG.
+- RULE 2: STACK ADAPTATION. If effective stacks drop below 40BB, tighten all opening ranges by roughly 15%.
+- RULE 3: SHORT STACK MODE. Below 15BB, switch completely to a "Push or Fold" matrix. No min-raising.

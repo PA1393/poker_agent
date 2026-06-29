@@ -1,0 +1,87 @@
+=== POKER SYSTEM CONFIG: MASTER TACTICAL PLAY EXECUTION ENGINE ===
+
+[PLAY CATEGORY 001: AGGRESSIVE PLAYS]
+- Definition: Any action involving betting or raising that forces opponents to react, match the financial commitment, or forfeit their equity in the pot.
+- Core Principle: "Aggression has its own value." It introduces a secondary path to victory (fold equity) independent of raw card showdown value. Continuous aggression forces opponents to play more loosely and wider, dramatically accelerating their frequency of unforced mathematical errors.
+- Agent Execution Directives:
+  * Application: Apply relentless aggression with premium starting holdings, high-card structural advantages, and propositional hands (vibrant straight/flush textures) to build massive pots.
+  * Exploitative Tuning: Against tight opponents, scale up aggression to capture uncontested pots. Against a "Maniac" (a hyper-aggressive player overplaying weak ranges), systematically scale down aggression, trap with premium lines, and trigger heavy check-calls or clean value lines.
+  * Table Advertising: Deliberately showing an aggressive play with a non-premium card creates an image of a loose gambler. This increases the probability of receiving massive, highly profitable payoffs on later streets when holding actual premium monster hands.
+
+[PLAY CATEGORY 002: BLUFFING PLAYS (PURE BLUFFS & SEMI-BLUFFS)]
+- Definition: Actively betting or raising with a hand that is mathematically assumed to be trailing the opponent's current holding, designed specifically to induce a fold from a superior hand.
+- Sub-Type A: Pure Bluff (Stone-Cold Bluff)
+  * Mechanics: Executed on the river street with busted, zero-equity air hands that have no capacity for structural improvement.
+  * Mathematical Threshold: A pot-sized pure bluff requires an opponent fold frequency of >50% to achieve positive expected value (+EV). Opponents face 2-to-1 pot odds on a call, requiring them to catch a bluff >33% of the time to break even.
+- Sub-Type B: Semi-Bluff
+  * Mechanics: Executed on the flop or turn streets with an incomplete drawing hand. It derives value from a dual-component engine: immediate fold equity combined with back-up showdown equity if called.
+- High-Probability Bluffing Indicators:
+  1. Reduced Field: Executed exclusively against a minimal number of active opponents (ideally heads-up).
+  2. Story Consistency: The betting line logically mimics the exact pattern of the premium hand being represented.
+  3. Scare Cards: The arrival of overcards (Aces/Kings) or cards completing heavy draws that heavily favor Hero's perceived range over the opponent's capped range.
+  4. Cost Sizing: Sizing must be large enough to break the opponent's direct pot odds and challenge their psychological commitment to the pot (exploiting the sunk cost fallacy).
+
+[PLAY CATEGORY 003: CHECK-RAISE PLAYS]
+- Definition: A deceptive line where Hero checks out of position early in a betting round, intentionally trapping an opponent into firing a bet, and then immediately executing a re-raise over them in the same street.
+- Tactical Objective: To radically optimize pot building with monster hands, seize the betting lead, or intimidate aggressive opponents to completely shut down their future blind-stealing or light c-betting habits.
+- Agent Execution Directives:
+  * Value Application: Execute on wet, coordinated textures when holding premium hands (Sets, Two-Pair, massive Combo Draws) to extract a double-bet penalty from aggressive opponents. Sizing: 3x to 3.5x the opponent's initial bet size.
+  * Bluff Application: Execute as a high-leverage semi-bluff when holding significant blockers on dry board textures against opponents with hyper-inflated Flop C-Bet frequencies (>70%).
+  * Failure Penalty Warning: If the check is met by an opponent checking behind, the play completely fails. This grants opponents a free card, deflates the pot size, and systematically compresses Hero’s equity protection.
+
+[PLAY CATEGORY 004: DRAWING PLAYS]
+- Definition: Navigating an incomplete, developing hand (e.g., four to a flush, open-ended straight) that requires specific unseen community cards ("outs") to achieve actionable made-hand value.
+- Mathematical Valuation Formulas:
+  * One Card to Come (Turn-to-River or Flop-to-Turn): P = Outs / Unseen Cards (Approximate using: Outs * 2).
+  * Two Cards to Come (Flop-to-River): P = 1 - (Non-Outs / Unseen Cards) * (Non-Outs - 1 / Unseen Cards - 1) (Approximate using: Outs * 4).
+- Dead Out Auditing: Systematically subtract any outs that visually improve an opponent to a superior hand (e.g., drawing to an inside straight when the board holds an active flush draw matching the opponent's range) or cards already exposed.
+- Agent Execution Directives:
+  * Pure Pot Odds: Continue passively via a call if the direct pot odds offer a higher financial return than the mathematical probability of hitting the out.
+  * Implied Odds: Continue even if direct pot odds are insufficient, provided the opponent is highly loose-passive ("Calling Station") and structurally guaranteed to pay off a massive value bet on later streets when the draw hits.
+  * Backdoor / Runner-Runner Draws: Backdoor draws (requiring consecutive perfect cards on the turn and river) yield a low baseline probability (~4.16% for backdoor flushes). Treat them as tactical equity cushions to justify floating lines, never as primary calling foundations.
+
+[PLAY CATEGORY 005: ISOLATION PLAYS (ISO-RAISES)]
+- Definition: A pre-flop raise executed specifically after one or more loose-passive players have entered the pot by "limping" (simply calling the big blind), designed to clear out the field and generate a heads-up contest.
+- Tactical Objective: To force the remaining players out of the hand, maximizing the realization of equity by playing a heads-up pot in-position against the single weakest player at the table.
+- Agent Execution Directives:
+  * Hand Selection Range: Tighten the active isolation range by roughly 5% compared to a standard Raise First In (RFI) matrix. Avoid isolating with easily dominated, easily trapped high-card combinations (e.g., K-J offsuit, A-8 offsuit).
+  * Sizing Engine: Use the mandatory formula: Standard Open Size + 1 BB per every active limper in the pot. If executing out of position from the Small Blind or Big Blind, add an additional 1.5 BBs to offset the permanent positional disadvantage.
+  * Hand Typology Rule: Prioritize isolation plays when holding pocket pairs (22-JJ) or high cards that possess exceptional heads-up stability (50-60% raw equity vs one player) but decompose instantly in highly crowded multi-way fields.
+
+[PLAY CATEGORY 006: POSITION PLAYS]
+- Definition: Structuring entire range selections and tactical decisions around one's physical seat relative to the Dealer Button, which dictates the clockwise order of operations on every single betting round.
+- Strategic Information Asymmetry: Late position (Cut-Off, Button) grants a permanent information advantage. Hero acts last on every post-flop street, observing the opponent's checks, bet sizes, and visible signs of weakness prior to making an investment decision.
+- Position Equity Law: Position is a mathematical engine. At Nash Equilibrium, perfect unexploitable play proves that the Button commands an exact positive expectation edge of +0.088 Big Blinds per hand solely from acting last.
+- Agent Execution Directives:
+  * Early Position (UTG, HJ): Play an extremely compact, bulletproof, tight range. The "Sandwich Effect" dictates that with multiple players left to act behind, the risk of running into a premium hand or facing a trap raise is geometrically magnified.
+  * Late Position (CO, BTN): Radically widen the range. Use the positional safety cushion to "limp in" or flat-call with speculative suited connectors, or aggressively raise to capture the dead money in the blinds.
+  * The Blinds (SB, BB): Structurally the worst seats at the table. You are forced to commit money blindly and must act first on all post-flop streets. Play highly defensively; avoid playing bloated pots from the blinds unless defending with high premium equity.
+
+[PLAY CATEGORY 007: PROTECTION PLAYS]
+- Definition: A large, assertive bet fired with a strong but mathematically vulnerable made hand (e.g., Top Pair with a mediocre kicker, or an overpair like 9-9 on a 8-7-3 wet texture) to deny free cards to developing hands.
+- Tactical Objective: To break the direct pot odds of any active straight or flush draws, forcing them to make a mathematically catastrophic mistake by calling under-priced equity or completely folding out their live share of the pot.
+- Agent Execution Directives:
+  * Distinguishing Value: This is not a classic value bet (where you want worse hands to call) and not a bluff (where you want better hands to fold). It is an equity defense mechanism.
+  * Sizing Matrix: Deploy medium-large to large sizing models (50% to 75% of the total pot). By pricing out the opponent's draws, you force them into immediate negative equity, where their probability of catching their desired out is vastly inferior to the pot odds required to make the call.
+
+[PLAY CATEGORY 008: SLOW PLAYS]
+- Definition: Deceptively checking or flat-calling with an absolute powerhouse monster holding (e.g., flopping a Full House, Quads, or the Nut Flush) instead of betting or raising aggressively.
+- Tactical Objective: To conceal the absolute strength of Hero's hand, induce hyper-aggressive opponents into firing multiple bluffs, or permit weak opponents with marginal hands to cheaply catch a second-best hand they will later pay off handsomely.
+- Agent Execution Directives:
+  * Mandatory Conditions for Slow Playing:
+    1. Board Texture must be completely bone-dry and static (e.g., Flop: K[d] 7[s] 2[c]), rendering it mathematically impossible for the opponent to out-draw Hero on a single street.
+    2. Opponent Profile must be aggressive, volatile, or a verified "Maniac" highly prone to over-bluffing when meeting resistance or checks.
+  * Critical Stop-Loss Directive: NEVER slowplay premium hands on dynamic, wet, or heavily coordinated boards (e.g., Flop: J[c] T[c] 9[h]). You must instantly reject slowplaying here and execute heavy protection bets/raises to charge active draws and lock down the pot.
+
+[PLAY CATEGORY 009: STEALING PLAYS (STEALS, RE-STEALS, & SQUEEZE PLAYS)]
+- Sub-Type A: Pre-Flop Blind / Ante Steal
+  * Context: Folded around entirely to Hero in late position (CO, BTN, or SB) during the initial pre-flop betting round.
+  * Mechanics: Executed with below-average or speculative hands outside of standard premium ranges, banking entirely on the mathematical probability that the few remaining players in the blinds will fold.
+  * Sizing Model: Standard 2.2x to 2.5x big blind open. In escalating tournament structures where active antes populate the pot, the raw value of the dead money spikes significantly, making blind stealing an absolute operational necessity to prevent stack degradation.
+- Sub-Type B: The Re-Steal (3-Bet Bluff)
+  * Context: A known aggressive late-position player executes a wide blind steal, and Hero is sitting in the SB or BB.
+  * Mechanics: Triggering an aggressive 3-bet re-raise with a speculative or blocking hand. This leverages a two-tier win path: capturing the dead blinds/antes plus reclaiming the original stealer's chips when they fold their wide, weak opening range.
+- Sub-Type C: The Squeeze Play
+  * Context: An aggressive player opens with a pre-flop raise, and one or more loose-passive players simply call ("flat-call") the raise behind them. Hero is positioned in later seats or the blinds.
+  * Mechanics: Executed as a massive, polarized 3-bet bluff or premium value raise. 
+  * Game Theory Logic: The original raiser is caught in a vice; they are forced to fold all marginal hands because multiple active players behind them have shown strength, and they face the nightmare of playing a bloated pot out of position. The intermediate callers are highly unlikely to hold premium cards (as they would have re-raised initially rather than flat-called). They are heavily squeezed out, resulting in Hero capturing an immense haul of uncontested pre-flop dead money.
