@@ -84,9 +84,76 @@ def transform_query(message):
     return t.choices[0].message.content
 
 
+def normalizeQuery(message, history):
+    """
+    Fast LLM pass that fixes typos and resolves contextual card
+    corrections into a format poker_engine.py's regex can parse.
+    """
+    normalize_system = (
+        "You are a poker data normalization engine. Your ONLY job "
+        "is to take a user's messy, typo-ridden live poker chat and "
+        "rewrite it into clean poker English so a strict regex "
+        "parser can extract the cards.\n\n"
+        "OUTPUT FORMAT RULES — the regex accepts BOTH of these, "
+        "pick whichever fits the input best:\n"
+        "1. SHORT FORM: exactly two characters, rank immediately "
+        "followed by suit, NO space, NO punctuation between them. "
+        "Rank chars: A K Q J T 9 8 7 6 5 4 3 2. Suit chars: "
+        "s h c d. Correct: 'As' 'Tc' '9d'. WRONG: 'A s', 'A-s', "
+        "'A of s'.\n"
+        "2. LONG FORM: a rank word or rank character, optionally "
+        "followed by 'of', then a suit word. Rank words: ace, "
+        "king, queen, jack, ten, nine, eight, seven, six, five, "
+        "four, three, two, or the digit/letter itself, or '10'. "
+        "Suit words: spade/spades, heart/hearts, club/clubs, "
+        "diamond/diamonds. Correct: 'ace of spades', 'king "
+        "hearts', '9 of diamonds', 'T clubs'.\n\n"
+        "CONTEXTUAL CORRECTIONS: If the user is correcting a card "
+        "from a previous street (e.g. 'actually the ace on the "
+        "board is a heart'), look at the conversation history "
+        "below to find what that street's cards were, and output "
+        "a COMPLETE restated street line with the correction "
+        "applied, e.g. 'flop comes Ah 7h 2d' — never output just "
+        "the corrected card alone, always restate the full street "
+        "so the downstream parser can cleanly overwrite the old "
+        "state.\n\n"
+        "Do not add commentary, advice, or explanation. Output "
+        "ONLY the normalized sentence, nothing else."
+    )
+
+    formatted_context = []
+    for turn in history[-2:]:
+        if isinstance(turn, (list, tuple)):
+            formatted_context.append(f"User: {turn[0]}\nAssistant: {turn[1]}")
+        else:
+            role = turn.get("role", "unknown").capitalize()
+            content = turn.get("content", "")
+            formatted_context.append(f"{role}: {content}")
+
+    full_user_prompt = (
+        f"History:\n{chr(10).join(formatted_context)}\n\n"
+        f"New Message: {message}"
+    )
+
+    try:
+        response = client.chat.completions.create(
+            model="gpt-4o-mini",
+            messages=[
+                {"role": "system", "content": normalize_system},
+                {"role": "user", "content": full_user_prompt}
+            ],
+            temperature=0
+        )
+        return response.choices[0].message.content
+    except Exception:
+        return message
+
+
 def response_ai(message, history):
+    normalizedMessage = normalizeQuery(message, history)
+
     # --- DETERMINISTIC CARD TRACKING ---
-    message_lower = message.lower()
+    message_lower = normalizedMessage.lower()
 
     # Reset state on new hand signals
     if any(phrase in message_lower for phrase in
@@ -94,7 +161,7 @@ def response_ai(message, history):
         hand_state.reset()
 
     # Extract any cards mentioned in this message
-    new_cards = parse_cards(message)
+    new_cards = parse_cards(normalizedMessage)
 
     # Assign to hole or board based on context keywords
     if any(word in message_lower for word in
@@ -103,10 +170,21 @@ def response_ai(message, history):
         if new_cards and len(hand_state.hole_cards) == 0:
             hand_state.hole_cards = new_cards[:2]
     elif any(word in message_lower for word in
-             ["flop", "turn", "river", "board", "comes", "hits"]):
-        hand_state.board_cards.extend(new_cards)
-        # Cap board at 5 cards
-        hand_state.board_cards = hand_state.board_cards[:5]
+         ["flop", "turn", "river", "board", "comes", "hits"]):
+        if "flop" in message_lower:
+            # Flop declares all 3 cards at once — full replace
+            hand_state.board_cards = new_cards[:3]
+        elif "turn" in message_lower or "river" in message_lower:
+            # Turn/river adds exactly one new card to existing board
+            # but first strip out cards already present to avoid dupes
+            # if this is a correction message restating old + new
+            existing = set(hand_state.board_cards)
+            truly_new = [c for c in new_cards if c not in existing]
+            hand_state.board_cards = (hand_state.board_cards + truly_new)[:5]
+        else:
+            # generic "board"/"comes"/"hits" with no street word —
+            # treat as a correction to current street, full replace
+            hand_state.board_cards = new_cards[:5]
 
     # Run duplicate check
     has_duplicate, dup_card = hand_state.check_duplicates()
